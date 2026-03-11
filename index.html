@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Begum Ji</title>
+    <style>
+        :root {
+            --deep-red: #800f2f;
+            --rich-red: #a4133c;
+            --primary-pink: #ff4d6d;
+            --soft-pink: #fff0f3;
+            --text-light: #ffccd5;
+        }
+
+        body {
+            background-color: var(--soft-pink);
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            margin: 0; padding: 0;
+            color: #444; text-align: center;
+            overflow-x: hidden;
+        }
+
+        /* --- Music Control Bar --- */
+        .music-player {
+            background: white;
+            padding: 10px;
+            border-bottom: 2px solid var(--soft-pink);
+            position: sticky; top: 0; z-index: 100;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .music-btn {
+            background: var(--rich-red);
+            color: white; border: none; padding: 5px 15px;
+            border-radius: 15px; font-size: 0.8rem; cursor: pointer;
+        }
+
+        .slideshow-section {
+            padding: 30px 0;
+            display: flex; flex-direction: column;
+            align-items: center; min-height: 80vh;
+            justify-content: center;
+        }
+
+        .photo-container {
+            width: 120px; height: 120px;
+            border-radius: 50%; border: 4px solid white;
+            margin-bottom: 15px; overflow: hidden;
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.2);
+        }
+        .photo-container img { width: 100%; height: 100%; object-fit: cover; }
+
+        .slideshow-card {
+            background: linear-gradient(135deg, #590d22 0%, #a4133c 100%);
+            width: 85%; max-width: 420px; height: 210px;
+            border-radius: 30px; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; padding: 25px;
+            box-shadow: 0 15px 35px rgba(164, 19, 60, 0.3);
+            position: relative; margin-bottom: 20px; color: white;
+        }
+
+        #phrase-display { font-size: 1.7rem; font-weight: bold; margin-bottom: 10px; transition: 0.2s; }
+        #lang-display { font-size: 1rem; color: var(--text-light); font-style: italic; }
+        #counter { position: absolute; bottom: 15px; font-size: 0.8rem; color: var(--primary-pink); font-weight: bold; }
+
+        .burst-btn {
+            background: var(--primary-pink); color: white; border: none;
+            padding: 12px 35px; border-radius: 50px;
+            font-weight: bold; font-size: 1.1rem; cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4); margin-bottom: 20px;
+        }
+
+        .nav-controls { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 10px; 
+            width: 85%; 
+            max-width: 420px; 
+            margin-bottom: 30px; 
+        }
+        
+        .btn {
+            background: white; border: 2px solid var(--primary-pink);
+            color: var(--primary-pink); padding: 10px;
+            border-radius: 15px; font-weight: bold; cursor: pointer; font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .special-btn { background: var(--rich-red); color: white; border-color: var(--rich-red); }
+        
+        /* Fast Forward Active Style */
+        .fast-btn.active { 
+            background: #ffb703; 
+            color: #000; 
+            border-color: #ffb703; 
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .heart-particle {
+            position: fixed; pointer-events: none; z-index: 1000;
+            animation: burstOut 2s ease-out forwards;
+            left: 50vw; top: 45vh;
+        }
+        @keyframes burstOut {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+        }
+
+        .list-section { 
+            padding: 40px 15px; background: white; 
+            border-top-left-radius: 40px; border-top-right-radius: 40px; 
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.05);
+        }
+        .row { display: flex; justify-content: space-between; align-items: center; padding: 15px; border-bottom: 1px solid #fff0f3; max-width: 550px; margin: 0 auto; text-align: left; }
+        .num { color: var(--primary-pink); font-weight: bold; width: 40px; }
+        .phrase-text { flex-grow: 1; font-weight: 500; font-size: 1.1rem; }
+        .lang-text { color: #888; font-size: 0.8rem; text-align: right; }
+    </style>
+</head>
+<body onclick="startMusicOnce()">
+
+    <div class="music-player">
+        <span style="font-size: 0.8rem; font-weight: bold; color: var(--rich-red);">Press any button for music ❤️</span>
+        <audio id="mySong" loop>
+            <source src="song1.mp3" type="audio/mpeg">
+        </audio>
+        <button class="music-btn" onclick="toggleMusic()">Play/Pause</button>
+    </div>
+
+    <div class="slideshow-section">
+        <div class="photo-container">
+            <img src="IMG_20250620_103809_393.jpg" alt="Us" onerror="this.src='https://via.placeholder.com/150?text=❤️'">
+        </div>
+        <h2 style="color: var(--rich-red); margin: 0 0 15px 0;">For My Begum Ji</h2>
+
+        <div class="slideshow-card" id="card">
+            <div id="phrase-display">...</div>
+            <div id="lang-display">...</div>
+            <div id="counter">1 / 101</div>
+        </div>
+
+        <button class="burst-btn" onclick="triggerBurst()">Burst of Love ❤️</button>
+
+        <div class="nav-controls">
+            <button class="btn" onclick="goToFirst()">🏠 First</button>
+            <button class="btn" onclick="goToLast()">🏁 Last</button>
+            <button class="btn" onclick="prevSlide()">⬅️ Prev</button>
+            <button class="btn" onclick="nextSlide()">➡️ Next</button>
+            <button id="fast-forward" class="btn special-btn" style="grid-column: span 2;" onclick="toggleFastForward()">Fast Forward ⏩</button>
+        </div>
+    </div>
+
+    <div class="list-section">
+        <h3 style="color: var(--rich-red); margin-bottom: 30px;">The 101 Language Collection</h3>
+        <div id="full-list"></div>
+    </div>
+
+    <script>
+        const audio = document.getElementById('mySong');
+        let musicStarted = false;
+        let isFast = false;
+        let slideTimer;
+
+        function startMusicOnce() {
+            if (!musicStarted) {
+                audio.play().catch(e => console.log("Audio play blocked"));
+                musicStarted = true;
+            }
+        }
+
+        function toggleMusic() {
+            if (audio.paused) audio.play();
+            else audio.pause();
+        }
+
+        const loveData = [
+            ["English", "I love you"], ["Hindi", "Main tumse pyar karta hoon"], ["Marathi", "Mi tuzhyavar prem karto"], ["Arabic", "Ana bahebak"],
+            ["Bengali", "Aami tomake bhalobashi"], ["Punjabi", "Mai tainu pyar karda han"], ["Urdu", "Mein tumse muhabbat karta hoon"], ["Telugu", "Nenu ninnu premistunnanu"], 
+            ["Tamil", "Naan unnai kadhalikkiren"], ["Gujarati", "Hu tane prem karu chu"], ["Kannada", "Naanu ninnanu preetistane"], ["Malayalam", "Njan ninne premikkunnu"],
+            ["Bhojpuri", "Hum tohse pyaar kareni"], ["Haryanvi", "Main tere te pyaar karun su"], ["Marwari", "Main tanne pyaar karu"], ["Kashmiri", "Me chhu tsey saeth mohabat"],
+            ["Assamese", "Moi tomak bhal pau"], ["Konkani", "Havun tuka mog karta"], ["Maithili", "Hum ahan se prem karechi"], ["Tulu", "Yaan ninan moji maltuve"],
+            ["Odia", "Mu tumaku bhala paye"], ["Sanskrit", "Twayi snihyami"], ["Sindhi", "Moon tokhe pyar kiyo"], ["Tibetan", "Nga rang la ga gi du"],
+            ["Spanish", "Te amo"], ["French", "Je t'aime"], ["Italian", "Ti amo"], ["German", "Ich liebe dich"], ["Japanese", "Aishiteru"], ["Korean", "Saranghae"],
+            ["Russian", "Ya tebya lyublyu"], ["Portuguese", "Eu te amo"], ["Turkish", "Seni seviyorum"], ["Greek", "S'agapo"], ["Dutch", "Ik hou van jou"], ["Swedish", "Jag älskar dig"],
+            ["Polish", "Kocham cię"], ["Thai", "Phom rak khun"], ["Vietnamese", "Anh yêu em"], ["Indonesian", "Aku cinta kamu"], ["Hebrew", "Ani ohev otach"], ["Persian", "Doset daram"],
+            ["Czech", "Miluji tě"], ["Danish", "Jeg elsker dig"], ["Finnish", "Minä rakastan sinua"], ["Hungarian", "Szeretlek"], ["Norwegian", "Jeg elsker deg"], ["Romanian", "Te iubesc"],
+            ["Swahili", "Nakupenda"], ["Tagalog", "Mahal kita"], ["Ukrainian", "Ya tebe kokhayu"], ["Afrikaans", "Ek het jou lief"], ["Albanian", "Te dua"], ["Armenian", "Yes kez sirum yem"],
+            ["Basque", "Maite zaitut"], ["Belarusian", "Ja ciabie kachaju"], ["Bosnian", "Volim te"], ["Bulgarian", "Obicham te"], ["Catalan", "T'estimo"], ["Croatian", "Volim te"],
+            ["Estonian", "Ma armastan sind"], ["Georgian", "Me shen mikvarkhar"], ["Icelandic", "Ég elska thig"], ["Irish", "Taim i' ngra leat"], ["Latvian", "Es tevi milu"], ["Lithuanian", "As tave myliu"],
+            ["Macedonian", "Te sakam"], ["Malay", "Saya sayangmu"], ["Maltese", "Inhobbok"], ["Mongolian", "Bi chamd khairtai"], ["Nepali", "Ma timilai maya garchu"], ["Serbian", "Volim te"],
+            ["Slovak", "Lubim ta"], ["Slovenian", "Ljubim te"], ["Welsh", "Rwyn dy garu di"], ["Yiddish", "Ikh hob dikh lib"], ["Zulu", "Ngiyakuthanda"], ["Maori", "Aroha ana ahau ki a koe"],
+            ["Hawaiian", "Aloha au ia 'oe"], ["Latin", "Te amo"], ["Esperanto", "Mi amas vin"], ["Burmese", "Chit pa de"], ["Amharic", "Ewedihalehu"], ["Somali", "Wa ku jecelahay"],
+            ["Yoruba", "Mo nifẹ rẹ"], ["Igbo", "Ahuru m gi n'anya"], ["Klingon", "bangwI’ SoH"], ["Elvish", "Gi melin"], ["Luxembourgish", "Ech hunn dech gär"], ["Fijian", "Au lomani iko"],
+            ["Samoan", "Ou te alofa ia te oe"], ["Tahitian", "Ua here au ia oe"], ["Tongan", " 'Ofa 'atu"], ["Lao", "Khoi hak chao"], ["Khmer", "Soro lahn nhee"], ["Kazakh", "Men seni jaqsı köremin"],
+            ["Azerbaijani", "Mən səni sevirəm"], ["Uzbek", "Men seni sevaman"], ["Pashto", "Zama de sara mina da"], ["Kurdish", "Ez hej te dikim"]
+        ];
+
+        let currentIndex = 0;
+
+        function updateSlide() {
+            const p = document.getElementById('phrase-display');
+            const l = document.getElementById('lang-display');
+            
+            p.style.opacity = 0;
+            l.style.opacity = 0;
+
+            setTimeout(() => {
+                if (currentIndex === 100) {
+                    p.innerHTML = "I Love You <br> Begum Ji! ❤️";
+                    l.innerText = "(Forever & Always)";
+                    triggerBurst(60);
+                    stopFastForward(); // Stop auto-scrolling at the end
+                } else {
+                    p.innerText = loveData[currentIndex][1];
+                    l.innerText = `(${loveData[currentIndex][0]})`;
+                    if (isFast) triggerBurst(2); 
+                }
+                document.getElementById('counter').innerText = `${currentIndex + 1} / 101`;
+                p.style.opacity = 1;
+                l.style.opacity = 1;
+            }, isFast ? 50 : 200);
+        }
+
+        function nextSlide() { currentIndex = (currentIndex + 1) % 101; updateSlide(); }
+        function prevSlide() { currentIndex = (currentIndex - 1 + 101) % 101; updateSlide(); }
+        
+        function goToFirst() { 
+            currentIndex = 0; 
+            stopFastForward();
+            updateSlide(); 
+            resetTimer();
+        }
+
+        function goToLast() { 
+            currentIndex = 100; 
+            stopFastForward();
+            updateSlide(); 
+        }
+
+        function stopFastForward() {
+            isFast = false;
+            const btn = document.getElementById('fast-forward');
+            btn.classList.remove('active');
+            btn.innerText = "Fast Forward ⏩";
+            resetTimer();
+        }
+
+        function toggleFastForward() {
+            startMusicOnce();
+            isFast = !isFast;
+            const btn = document.getElementById('fast-forward');
+            if (isFast) {
+                btn.classList.add('active');
+                btn.innerText = "Slowing Down...";
+            } else {
+                btn.classList.remove('active');
+                btn.innerText = "Fast Forward ⏩";
+            }
+            resetTimer();
+        }
+
+        function resetTimer() {
+            clearInterval(slideTimer);
+            const speed = isFast ? 400 : 2500;
+            slideTimer = setInterval(() => {
+                if (currentIndex < 100) nextSlide();
+                else clearInterval(slideTimer);
+            }, speed);
+        }
+
+        function triggerBurst(count = 40) {
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-particle';
+                heart.innerHTML = '❤️';
+                heart.style.setProperty('--tx', (Math.random() * 800 - 400) + 'px');
+                heart.style.setProperty('--ty', (Math.random() * 800 - 400) + 'px');
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 2000);
+            }
+        }
+
+        // Initialize List
+        const listDiv = document.getElementById('full-list');
+        loveData.forEach((item, idx) => {
+            const row = document.createElement('div');
+            row.className = 'row';
+            row.innerHTML = `<span class="num">${idx+1}</span><span class="phrase-text">${item[1]}</span><span class="lang-text">${item[0]}</span>`;
+            listDiv.appendChild(row);
+        });
+
+        window.onload = () => {
+            updateSlide();
+            resetTimer();
+        };
+    </script>
+</body>
+</html>
